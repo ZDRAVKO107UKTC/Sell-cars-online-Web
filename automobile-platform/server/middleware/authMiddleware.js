@@ -1,4 +1,5 @@
 const jwt = require('jsonwebtoken');
+const { jwtSecret } = require('../config/jwt');
 const { User } = require('../models');
 
 const authenticate = async (req, res, next) => {
@@ -11,7 +12,7 @@ const authenticate = async (req, res, next) => {
   const token = authHeader.split(' ')[1];
 
   try {
-    const decoded = jwt.verify(token, process.env.JWT_SECRET || 'super_secret_jwt_key');
+    const decoded = jwt.verify(token, jwtSecret);
     const user = await User.findByPk(decoded.id, {
       attributes: { exclude: ['password'] },
     });
