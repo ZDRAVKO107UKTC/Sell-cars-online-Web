@@ -40,6 +40,11 @@ app.use(
   })
 );
 app.use(express.json());
+// Express 5 leaves req.body undefined when no body is sent; the controllers expect an object.
+app.use((req, _res, next) => {
+  req.body ??= {};
+  next();
+});
 app.use(express.urlencoded({ extended: true }));
 app.use(morgan('dev'));
 app.use('/uploads', express.static(uploadDirectory));

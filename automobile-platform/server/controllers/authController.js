@@ -1,5 +1,6 @@
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
+const { jwtSecret } = require('../config/jwt');
 const { Op } = require('sequelize');
 const { User } = require('../models');
 const { validateAuthPayload, cleanString } = require('../utils/validation');
@@ -10,7 +11,7 @@ const signToken = (user) =>
       id: user.id,
       role: user.role,
     },
-    process.env.JWT_SECRET || 'super_secret_jwt_key',
+    jwtSecret,
     { expiresIn: '7d' }
   );
 

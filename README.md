@@ -1,11 +1,11 @@
 # AutoBG
 
-AutoBG е full-stack платформа за автомобилни обяви, изградена с React 18, Express, Sequelize, PostgreSQL и Docker. Проектът поддържа регистрация и вход, публикуване и управление на автомобилни обяви, качване на снимки, филтриране и сортиране, коментари и админ панел за управление на автомобилните модели.
+AutoBG е full-stack платформа за автомобилни обяви, изградена с React 19, Express, Sequelize, PostgreSQL и Docker. Проектът поддържа регистрация и вход, публикуване и управление на автомобилни обяви, качване на снимки, филтриране и сортиране, коментари и админ панел за управление на автомобилните модели.
 
 ## Технологии
 
-- Frontend: React 18, React Router, Axios, Vite, plain CSS
-- Backend: Node.js 20, Express.js, Sequelize ORM, PostgreSQL, JWT, Bcrypt, Multer
+- Frontend: React 19, React Router, Axios, Vite, plain CSS
+- Backend: Node.js 24, Express 5, Sequelize ORM, PostgreSQL, JWT, Bcrypt, Multer
 - DevOps: Docker, Docker Compose
 
 ## Структура
